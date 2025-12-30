@@ -731,6 +731,31 @@ bool ax::NodeEditor::GetLinkPins(LinkId linkId, PinId* startPinId, PinId* endPin
     return true;
 }
 
+bool ax::NodeEditor::GetLinkCurve(LinkId linkId, ImVec2* p0, ImVec2* p1, ImVec2* p2, ImVec2* p3)
+{
+    auto link = s_Editor->FindLink(linkId);
+    if (!link)
+        return false;
+
+    auto curve = link->GetCurve();
+
+    // Only return bezier points for default (simple) curves
+    // Complex paths (Under_Over, etc.) have more than 4 points
+    if (curve.m_NumPoint != 4)
+        return false;
+
+    if (p0)
+        *p0 = curve.m_Points[0];
+    if (p1)
+        *p1 = curve.m_Points[1];
+    if (p2)
+        *p2 = curve.m_Points[2];
+    if (p3)
+        *p3 = curve.m_Points[3];
+
+    return true;
+}
+
 bool ax::NodeEditor::PinHadAnyLinks(PinId pinId)
 {
     return s_Editor->PinHadAnyLinks(pinId);

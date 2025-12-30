@@ -475,6 +475,7 @@ IMGUI_NODE_EDITOR_API ImGuiMouseButton GetBackgroundClickButtonIndex(); // -1 if
 IMGUI_NODE_EDITOR_API ImGuiMouseButton GetBackgroundDoubleClickButtonIndex(); // -1 if none
 
 IMGUI_NODE_EDITOR_API bool GetLinkPins(LinkId linkId, PinId* startPinId, PinId* endPinId); // pass nullptr if particular pin do not interest you
+IMGUI_NODE_EDITOR_API bool GetLinkCurve(LinkId linkId, ImVec2* p0, ImVec2* p1, ImVec2* p2, ImVec2* p3); // get bezier control points, pass nullptr for points you don't need
 
 IMGUI_NODE_EDITOR_API bool PinHadAnyLinks(PinId pinId);
 
